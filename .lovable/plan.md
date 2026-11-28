@@ -16,3 +16,13 @@
 - Add `const isExternal = (h: string) => /^https?:\/\//i.test(h);`
 - In both `navItems.map` blocks: external → `<a href>` with `target="_blank" rel="noopener noreferrer"`, else existing `<Link>` unchanged. Mobile external link also closes the menu on click.
 - No changes to MenuTabContent, MenuItemRow, prebuild, vercel.json or database.
+
+## Safety check
+| Area | Status | Notes |
+|---|---|---|
+| Static pages | OK | Menu data still comes from the same saved settings; no new pages or routes. The live menu updates only after you save in admin and run Sync & Deploy. |
+| SEO | OK | No titles, tags, sitemap, robots, addresses or slugs change. The sitemap does not read menu items. |
+| Speed | OK | No new requests or loading; one simple text check per menu item. |
+| Images | OK | None added or changed. |
+| Hosting | OK | `vercel.json`, deploy function and workflows untouched. |
+| Risk | Low | Internal `/` links use the exact same code as today. |
