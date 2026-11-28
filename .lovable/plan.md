@@ -6,7 +6,7 @@
 
 ## Change
 - Only `src/components/Navigation.tsx`.
-- If a menu link starts with `http://` or `https://`, show it as a normal external link (desktop and phone menu). Opening behaviour (same tab or new tab) as you choose.
+- If a menu link starts with `http://` or `https://`, show it as a normal external link (desktop and phone menu). It opens in a new tab, so your site stays open.
 - Every link that starts with `/` keeps working exactly as today. Existing menu items, admin panel, database, slugs and SEO tags are untouched.
 
 ## After the change
@@ -14,5 +14,5 @@
 
 ## Technical details
 - Add `const isExternal = (h: string) => /^https?:\/\//i.test(h);`
-- In both `navItems.map` blocks: external → `<a href>` (with `target="_blank" rel="noopener noreferrer"` if new tab chosen), else existing `<Link>` unchanged. Mobile external link also closes the menu on click.
+- In both `navItems.map` blocks: external → `<a href>` with `target="_blank" rel="noopener noreferrer"`, else existing `<Link>` unchanged. Mobile external link also closes the menu on click.
 - No changes to MenuTabContent, MenuItemRow, prebuild, vercel.json or database.
