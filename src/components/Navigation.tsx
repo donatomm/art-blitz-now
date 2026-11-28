@@ -15,6 +15,8 @@ interface NavItem {
   order?: number;
 }
 
+const isExternal = (h: string) => /^https?:\/\//i.test(h);
+
 const defaultNavItems: NavItem[] = [
   { label: "Autore", href: "/artista", order: 0 },
   { label: "Regole di Spedizione", href: "/spedizione", order: 1 },
@@ -129,7 +131,21 @@ const Navigation = ({ isOverHero = false, helloBarProps }: NavigationProps) => {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-8">
-              {navItems.map((item) => (
+              {navItems.map((item) => isExternal(item.href) ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`text-sm font-medium transition-colors ${
+                    showTransparent
+                      ? "text-white/90 hover:text-white"
+                      : "text-muted-foreground hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                </a>
+              ) : (
                 <Link
                   key={item.href}
                   to={item.href}
@@ -196,7 +212,18 @@ const Navigation = ({ isOverHero = false, helloBarProps }: NavigationProps) => {
           {/* Mobile Menu */}
           {isMobileMenuOpen && (
             <div className="md:hidden py-4 border-t bg-background">
-              {navItems.map((item) => (
+              {navItems.map((item) => isExternal(item.href) ? (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block py-2 text-sm font-medium text-muted-foreground"
+                >
+                  {item.label}
+                </a>
+              ) : (
                 <Link
                   key={item.href}
                   to={item.href}
